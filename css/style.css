@@ -1,0 +1,230 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at center, #0b0e1c 0%, #060814 100%);
+  color: white;
+  text-align: center;
+  padding: 50px 0;
+  position: relative;
+}
+
+.main-container {
+  display: flex;
+  justify-content: center;
+  gap: 150px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#input {
+  width: 200px;
+  height: 400px;
+  resize: none;
+  padding: 10px;
+  font-size: 16px;
+  background: #1f2336;
+  color: white;
+  border: 2px solid #3f4a72;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #3f4a72;
+  outline: none;
+}
+
+.wheel-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  z-index: 0;
+}
+
+.pointer {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 30% 30%, #cf7474, #ff3636);
+  border-radius: 50% 50% 0 0;
+  border: 4px solid #0e1130;
+  box-shadow: 0 0 10px #ff5050, 0 0 15px #ff0000 inset;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  z-index: 10;
+}
+
+#wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #1a1e2d, #0e1220);
+  box-shadow: 0 0 25px #3f4a72, inset 0 0 20px #263057;
+  position: relative;
+  z-index: -1;
+}
+
+.light {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at center, #fff, #66f);
+  border-radius: 50%;
+  box-shadow: 0 0 6px #66f, 0 0 12px #88f;
+  z-index: 5;
+}
+
+.center-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 30% 30%, #4b5aff, #1c2266);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 4px solid #0e1130;
+  box-shadow: 0 0 15px #4b5aff, inset 0 0 10px #1e2f99;
+  z-index: 6;
+}
+
+#spin {
+  position: relative;
+  margin-top: 30px;
+  padding: 14px 36px;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #4b5aff, #3d4dd4);
+  box-shadow: 0 0 20px rgba(75, 90, 255, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+}
+
+#spin::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.294) 0%, rgba(255, 255, 255, 0.171) 50%, rgba(255, 255, 255, 0.288) 100%);
+  animation: shine 4s linear infinite;
+  z-index: 0;
+}
+
+#spin:hover {
+  background: linear-gradient(145deg, #6372ff, #4f5de1);
+  box-shadow: 0 0 25px rgba(99, 114, 255, 0.8), inset 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+#spin:focus {
+  outline: none;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+/* Presrts */
+.presets {
+  margin-top: 40px;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.presets-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #aabaff;
+}
+
+.presets-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.presets-list button {
+  background: linear-gradient(145deg, #4b5aff, #3d4dd4);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-size: 14px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(99, 114, 255, 0.7);
+  transition: background 0.3s, transform 0.2s;
+}
+
+.presets-list button:hover {
+  background: linear-gradient(145deg, #6372ff, #4f5de1);
+  transform: scale(1.05);
+}
+
+
+/* кейсы */
+.skin-case-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-top: 3px solid #3f4a72;
+  border-bottom: 3px solid #3f4a72;
+  background: #0f1325;
+  margin-top: 60px;
+  height: 120px;
+}
+
+.skin-scroll {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  transition: transform 4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.skin-scroll img {
+  height: 100px;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.skin-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: red;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px red;
+  z-index: 10;
+}
+
+
+#open-case {
+  padding: 12px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(145deg, #ff5e5e, #d93535);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 94, 94, 0.6);
+}
+
+#open-case:hover {
+  background: linear-gradient(145deg, #ff7777, #e14a4a);
+}

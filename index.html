@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Колесо Фортуны</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <audio id="tick-sound" src="audio/click_wheel.mp3" preload="auto"></audio>
+    <audio id="tick-click" src="audio/wheel-of-fortune.mp3" preload="auto"></audio>
+
+
+    <div class="main-container">
+        <textarea id="input" placeholder="Каждая строка — отдельный сектор&#10;Пример: 100$, 500$, ..."></textarea>
+
+
+        <div class="wheel-container">
+            <div class="pointer"></div>
+            <canvas id="wheel" width="400" height="400"></canvas>
+        </div>
+    </div>
+
+    <button id="spin">Крутить</button>
+        
+    <div class="presets">
+        <p class="presets-title">Пресеты:</p>
+        <div class="presets-list">
+            <button data-preset="да\nнет">Да / Нет</button>
+            <button data-preset="1\n2\n3\n4\n5\n6\n7\n8\n9\n10">От 1 до 10</button>
+            <button data-preset="А\nБ\nВ\nГ\nД\nЕ\nЁ\nЖ\nЗ\nИ">Буквы</button>
+            <button data-preset="Красный\nСиний\nЖёлтый\nЗелёный">Цвета</button>
+            <button data-preset="Овен\nТелец\nБлизнецы\nРак\nЛев\nДева\nВесы\nСкорпион\nСтрелец\nКозерог\nВодолей\nРыбы">Зодиак</button>
+            <button data-preset="Италия\nЯпония\nМексика\nКитай\nФранция">Кухни мира</button>
+        </div>
+    </div>
+
+
+    <div class="skin-case-container">
+        <div class="skin-scroll">
+          <!-- Скины (можно заменить ссылки на другие изображения) -->
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AK-47" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="AWP" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="M4A4" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Deagle" />
+          <img src="https://foni.papik.pro/uploads/posts/2024-10/foni-papik-pro-vjoz-p-kartinki-skini-ks-go-na-prozrachnom-fone-1.png" alt="Glock" />
+          <!-- Повтори для большей длины -->
+        </div>
+        <div class="skin-indicator"></div>
+      </div>
+      
+      <button id="open-case">Открыть кейс</button>
+      
+      
+
+
+
+        <script src="js/script.js"></script>
+</body>
+
+</html>
